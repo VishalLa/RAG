@@ -80,7 +80,8 @@ class Pymupdf4llmExtractor(DocumentExtractor):
             raise ExtractionError(
                 f"pymupdf4llm failed on {pdf_path}: {exc}"
             ) from exc
-            
+
+
 class UnlimitedExtractor(DocumentExtractor):
     def __init__(
         self,
@@ -211,18 +212,18 @@ def get_extractor(
     return extractor
 
 
-if __name__ == "__main__":
-    import sys
-    if len(sys.argv) < 2:
-        sys.exit(1)
+# if __name__ == "__main__":
+#     import sys
+#     if len(sys.argv) < 2:
+#         sys.exit(1)
         
-    path = sys.argv[1]
-    _type = sys.argv[2] if len(sys.argv) > 2 else "small"
+#     path = sys.argv[1]
+#     _type = sys.argv[2] if len(sys.argv) > 2 else "small"
     
-    extractor = get_extractor(
-        _type=_type
-    )
+#     extractor = get_extractor(
+#         _type=_type
+#     )
     
-    markdown = extractor.extract(pdf_path=path)
-    print(markdown)
+#     markdown = extractor.extract(pdf_path=path)
+#     print(markdown)
     

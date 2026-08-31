@@ -20,11 +20,11 @@ class DatabaseManager:
         echo: bool = False
     ) -> None:
         self.config = config if config is not None else Config.from_env()
-        connect_args = {"check_same_thread": False} if config.DB_URL.startswith("sqlite") else {}
+        connect_args = {"check_same_thread": False} if self.config.DB_URL.startswith("sqlite") else {}
         self.engine: Engine = create_engine(
-            self.config.DB_URL, 
-            echo=echo, 
-            connect_args=connect_args
+            self.config.DB_URL,
+            echo=echo,
+            connect_args=connect_args,
         )
         self._session_factory = sessionmaker(
             bind=self.engine,
@@ -70,9 +70,9 @@ class DatabaseManager:
 
 _default_session: Optional[SASession] = None
 
-def get_session_factory() -> SASession:
+def get_session_factory(config: Optional[Config] = None) -> SASession:
     global _default_session
     if _default_session is None:
-        _default_session = DatabaseManager().new_session
+        _default_session = DatabaseManager(config=config).new_session
     return _default_session
 

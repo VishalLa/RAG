@@ -1,6 +1,6 @@
 import sys
 
-from gen.src.preprocessor.document_uploader import DocumentUploadPipeline
+from src.preprocessor.document_uploader import DocumentUploadPipeline
 
 
 def main():
