@@ -1,31 +1,24 @@
 import sys
-import json
 
-from src.preprocessor.data_extractor import get_extractor
-from src.preprocessor.chunking import chunk_markdown
+from gen.src.preprocessor.document_uploader import DocumentUploadPipeline
 
 
 def main():
     if len(sys.argv) < 2:
-        print("Usage: python main.py <path-to-pdf>")
+        print("Usage: python main.py <path-to-pdf> [extractor-type]")
         sys.exit(1)
 
     pdf_path = sys.argv[1]
-    _type = sys.argv[2] if len(sys.argv) > 2 else "small"
+    extractor_type = sys.argv[2] if len(sys.argv) > 2 else "small"
 
-    extractor = get_extractor(_type=_type)
-    print("Extracting data")
-    data = extractor.extract(pdf_path)
-    print(data)
+    pipeline = DocumentUploadPipeline(extractor_type=extractor_type)
+    result = pipeline.process_document(pdf_path)
 
-    print("Chunking")
-    chunks = chunk_markdown(markdown=data, doc_title=pdf_path)
-    print("total number of chunks" + str(len(chunks)))
-    print(chunks)
-
-    # for index, chunk in enumerate(chunks[:5], start=1):
-    #     print(f"\n--- chunk {index} ({chunk['chunk_type']}) ---")
-    #     print(chunk["text"][:350])
+    print(f"Document ID: {result['doc_id']}")
+    print(f"Title: {result['doc_title']}")
+    print(f"Chunks saved: {result['chunk_count']}")
+    if result["saved_ids"]:
+        print(f"Saved IDs: {result['saved_ids'][:5]}")
 
 
 if __name__ == "__main__":

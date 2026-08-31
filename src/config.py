@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 from __future__ import annotations
 
 import os
@@ -41,6 +42,11 @@ class Config(BaseModel):
             "threshold for combining 2 chunks together: if a paragraph or "
             "chunk is less than this then combine with nearby chunks"
         ),
+    )
+    
+    DB_URL: str = Field(
+        default="sqlite:///rag.db",
+        description="Url to sqlite database"
     )
 
     @classmethod
